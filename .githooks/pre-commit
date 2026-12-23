@@ -1,0 +1,14 @@
+#!/bin/sh
+# Rewrites openapi/larder.yaml when a commit changes PHP under app/, so the
+# OpenAPI file in the repository always matches the doc comments it is written
+# from. It runs in Docker, so nothing needs installing on your computer.
+#
+# Turn it on once in each clone:
+#   git config core.hooksPath .githooks
+set -eu
+
+if git diff --cached --name-only --diff-filter=ACMRD | grep -q '^app/.*\.php$'; then
+    echo "pre-commit: app/ changed, so writing openapi/larder.yaml from the doc comments"
+    docker compose run --rm --no-TTY openapi
+    git add openapi/larder.yaml
+fi

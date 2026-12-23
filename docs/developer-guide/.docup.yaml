@@ -1,0 +1,3 @@
+# DocUp builds this folder with Astro Starlight. Nothing in the repository builds it.
+version: 2
+toolchain: starlight

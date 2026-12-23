@@ -1,0 +1,14 @@
+# DocUp builds this folder with MkDocs. Nothing in the repository builds it.
+version: 2
+toolchain: mkdocs
+mkdocs:
+  configuration: mkdocs.yml
+  fail_on_warning: true
+build:
+  jobs:
+    # Publish the API reference beside the guide. The file is written by
+    # `composer openapi` from the code's doc comments; DocUp only copies it.
+    # DocUp draws it at openapi/larder/ in the published version.
+    post_build:
+      - mkdir -p "$DOCUP_OUTPUT/openapi"
+      - cp "$DOCUP_REPOSITORY_PATH/openapi/larder.yaml" "$DOCUP_OUTPUT/openapi/larder.yaml"

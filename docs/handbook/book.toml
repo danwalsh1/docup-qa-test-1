@@ -1,0 +1,13 @@
+[book]
+title = "Larder handbook"
+description = "Install Larder at home, keep it backed up, and fix it when it stops."
+authors = ["The Larder contributors"]
+language = "en"
+src = "src"
+
+[build]
+# A page that SUMMARY.md names and nobody wrote is an error, not an empty page.
+create-missing = false
+
+[output.html]
+no-section-label = true

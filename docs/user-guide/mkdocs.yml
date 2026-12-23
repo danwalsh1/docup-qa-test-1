@@ -1,0 +1,36 @@
+site_name: Larder user guide
+site_description: Keep track of the food in your home with Larder.
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+
+# Listed here, and nowhere else, so that a page nobody can reach is an error.
+nav:
+  - Overview: index.md
+  - Get started: get-started.md
+  - How-to guides:
+      - Add food: add-food.md
+      - Use, move and remove food: use-and-move-food.md
+      - Find food to use soon: find-food-to-use-soon.md
+      - Keep a shopping list: shopping-list.md
+  - Reference:
+      - Items, locations and units: item-fields.md
+  - Help:
+      - Troubleshooting: troubleshoot.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+# What --strict fails on. MkDocs only mentions the last two by default.
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn

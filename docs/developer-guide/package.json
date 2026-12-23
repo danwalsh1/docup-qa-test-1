@@ -1,0 +1,10 @@
+{
+  "name": "larder-developer-guide",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.5.1",
+    "starlight-links-validator": "0.27.2"
+  }
+}

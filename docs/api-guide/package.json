@@ -1,0 +1,8 @@
+{
+  "name": "larder-api-guide",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

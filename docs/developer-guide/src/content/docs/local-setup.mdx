@@ -1,0 +1,78 @@
+---
+title: Run Larder on your computer
+description: Start Larder in Docker and send it a request, in about ten minutes.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+In this guide, you start Larder in Docker, fill it with a small example pantry, and ask it for its locations.
+
+## Before you start
+
+- **Docker Desktop**, running.
+- **A clone of the repository.** The commands run from its top folder.
+- **Port 8000 free.** Larder answers on `http://localhost:8000`.
+
+## Start Larder
+
+<Steps>
+
+1. Install the dependencies, create the settings file and the database, and add the example pantry:
+
+    ```bash
+    docker compose run --rm app composer setup
+    ```
+
+    The last lines of the output are `INFO  Seeding database.`
+
+2. Start Larder:
+
+    ```bash
+    docker compose up app
+    ```
+
+    Wait for `Server running on [http://0.0.0.0:8000]`. It takes a few seconds.
+
+3. In a second terminal, ask Larder for its locations:
+
+    <Tabs syncKey="shell">
+    <TabItem label="macOS and Linux">
+
+    ```bash
+    curl -s http://localhost:8000/api/locations -H "Accept: application/json"
+    ```
+
+    </TabItem>
+    <TabItem label="Windows">
+
+    ```powershell
+    Invoke-RestMethod http://localhost:8000/api/locations -Headers @{ Accept = 'application/json' }
+    ```
+
+    </TabItem>
+    </Tabs>
+
+    Larder answers with the three example locations:
+
+    ```json
+    {"data":[{"id":2,"name":"Fridge","kind":"fridge","item_count":2},{"id":3,"name":"Garage freezer","kind":"freezer","item_count":1},{"id":1,"name":"Kitchen cupboard","kind":"cupboard","item_count":2}]}
+    ```
+
+</Steps>
+
+To stop Larder, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the first terminal.
+
+## Start again from an empty pantry
+
+<Aside type="caution">
+This deletes everything in your local database. It doesn't touch anybody else's Larder.
+</Aside>
+
+```bash
+docker compose run --rm app php artisan migrate:fresh --seed
+```
+
+## Next steps
+
+- [Where things are](../project-layout/): find your way around the code.
+- [Document an endpoint](../openapi-comments/): keep the API reference in step with your change.
